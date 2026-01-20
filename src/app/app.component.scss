@@ -1,0 +1,151 @@
+/* src/app/app.component.scss */
+
+/* --- Layout Structure --- */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f0f2f5;
+  font-family: 'Sarabun', sans-serif;
+  overflow: hidden;
+}
+
+.top-header {
+  height: 60px;
+  background: linear-gradient(90deg, #6e2e58 0%, #b83b5e 100%);
+  display: flex; align-items: center; padding: 0 20px; color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15); z-index: 20; flex-shrink: 0;
+  .menu-icon { font-size: 24px; cursor: pointer; margin-right: 20px; }
+  .app-title { font-weight: bold; font-size: 18px; }
+}
+
+.content-wrapper {
+  flex: 1; display: flex; overflow: hidden; position: relative;
+}
+
+/* === WORKSPACE === */
+.workspace-area {
+  flex: 1; display: flex; flex-direction: column;
+  background-color: #f0f2f5; position: relative; overflow: hidden;
+}
+
+.canvas-scroll-view {
+  flex: 1;
+  overflow: auto; /* Scroll ตรงนี้ */
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Container ของกราฟ */
+.canvas-inner {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  /* เอาระยะ min-height ออก เพื่อให้ปุ่มต่อท้ายกราฟพอดี */
+  padding-bottom: 20px; 
+}
+
+/* --- LAYER 1: Background Levels --- */
+.levels-layer {
+  position: relative; z-index: 0; padding-top: 10px;
+}
+
+.level-row-card {
+  height: 160px; /* ความสูงคงที่ */
+  margin-bottom: 40px; /* ระยะห่าง */
+  background: white; border-radius: 12px; border: 1px solid #e0e0e0;
+  display: flex; flex-direction: column;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  position: relative; /* เพื่อวาง placeholder */
+
+  .level-header {
+    padding: 8px 15px; background: #fcfcfc; border-bottom: 1px dashed #eee;
+    display: flex; justify-content: space-between;
+    .level-title { font-size: 12px; font-weight: bold; color: #aaa; text-transform: uppercase; }
+    .close-level-btn { border: none; background: none; color: #ccc; cursor: pointer; }
+  }
+
+  /* Style ข้อความ "ลากรายการมาวางที่นี่" */
+  .row-placeholder {
+    flex: 1; /* ขยายเต็มพื้นที่ที่เหลือในกล่อง */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e0e0e0; /* สีเทาจางๆ */
+    font-size: 18px;
+    font-weight: 500;
+    pointer-events: none; /* เพื่อไม่ให้ขวางการ Drop */
+    user-select: none;
+  }
+}
+
+/* --- LAYER 2: Tree Overlay --- */
+.tree-layer {
+  position: absolute; top: 0; left: 0; width: 100%; z-index: 5;
+  display: flex; justify-content: center; pointer-events: none;
+  padding-top: 65px; /* ดันให้ตรงกลางกล่อง */
+}
+
+/* --- FOOTER BUTTONS (แก้ไขให้แสดงผลชัดเจน) --- */
+.footer-actions {
+  position: relative; /* ให้จัดลำดับได้ */
+  z-index: 50; /* สูงกว่า Layer กราฟ */
+  margin-top: 20px;
+  padding-bottom: 50px; /* เผื่อที่ด้านล่าง */
+  display: flex;
+  flex-direction: column; /* เรียงปุ่มแนวตั้ง เหมือนในรูป */
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+
+  /* ปุ่มวงกลม + */
+  .btn-circle-add {
+    width: 45px; height: 45px; border-radius: 50%;
+    background: white; border: 1px solid #ccc;
+    color: #555; font-size: 24px; cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+    &:hover { background: #f8f9fa; transform: scale(1.1); }
+  }
+
+  /* ปุ่ม Save all */
+  .btn-save-all {
+    background: #5a2a4a; color: white; border: none;
+    padding: 10px 30px; border-radius: 20px;
+    font-weight: 600; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(90, 42, 74, 0.3);
+    &:hover { background: #7a3a6a; }
+  }
+}
+
+/* === SIDEBAR === */
+.sidebar-panel {
+  width: 280px; background: white; border-left: 1px solid #ddd;
+  display: flex; flex-direction: column; z-index: 10;
+  box-shadow: -2px 0 5px rgba(0,0,0,0.02);
+}
+
+.sidebar-header {
+  padding: 15px 20px; border-bottom: 1px solid #f0f0f0;
+  display: flex; justify-content: space-between; align-items: center;
+  h3 { margin: 0; color: #6e2e58; font-size: 16px; }
+  .btn-mini-add { border: 1px solid #eee; background: white; width: 28px; height: 28px; cursor: pointer; border-radius: 4px; }
+}
+
+.position-list-container {
+  flex: 1; overflow-y: auto; padding: 20px;
+}
+
+.position-card-draggable {
+  background: white; border: 1px solid #eee; padding: 12px; margin-bottom: 10px;
+  border-radius: 6px; cursor: grab; box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+  font-size: 14px; font-weight: 500; color: #444;
+  &:hover { border-color: #b83b5e; transform: translateY(-1px); }
+  &:active { cursor: grabbing; }
+}
+
+.custom-drag-placeholder {
+  background: #f5f5f5; border: 2px dashed #ccc; border-radius: 6px; min-height: 46px;
+}

@@ -1,0 +1,104 @@
+<div class="app-layout" cdkDropListGroup>
+
+  <div class="top-header">
+    <div class="menu-icon">☰</div>
+    <div class="app-title">Organizational Chart</div>
+    <div class="actions"></div>
+  </div>
+
+  <div class="content-wrapper">
+    
+    <div class="workspace-area">
+      <div class="canvas-scroll-view">
+        
+        <div class="canvas-inner">
+          
+          <div class="levels-layer">
+            <div class="level-row-card" 
+                 *ngFor="let lvl of levels"
+                 cdkDropList
+                 (cdkDropListDropped)="onDropToLevel($event, lvl)">
+                 
+              <div class="level-header">
+                <span class="level-title">Level {{ lvl }}</span>
+                <button class="close-level-btn" (click)="removeLevel(lvl)">×</button>
+              </div>
+              
+              <div class="row-placeholder" *ngIf="!hasNodeAtLevel(lvl)">
+                ลากรายการมาวางที่นี่
+              </div>
+            </div>
+          </div>
+
+          <div class="tree-layer">
+            <ng-container *ngFor="let root of rootNodes">
+               <app-org-node 
+                 [node]="root" 
+                 [parentNode]="null"
+                 (requestDelete)="onRequestDelete($event)">
+               </app-org-node>
+            </ng-container>
+          </div>
+
+        </div>
+
+        <div class="footer-actions">
+          <button class="btn-circle-add" (click)="addLevel()">+</button>
+          <button class="btn-save-all">Save all</button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="sidebar-panel">
+      <div class="sidebar-header">
+        <h3>Positions</h3>
+        <button class="btn-mini-add" (click)="openPositionModal()">+</button>
+      </div>
+
+      <div class="position-list-container"
+           cdkDropList
+           [cdkDropListData]="positions">
+           
+        <div class="position-card-draggable" 
+             *ngFor="let pos of positions" 
+             cdkDrag 
+             [cdkDragData]="{name: pos}">
+          {{ pos }}
+          <div *cdkDragPlaceholder class="custom-drag-placeholder"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <app-position-modal 
+    [isOpen]="showPositionModal" 
+    (close)="showPositionModal = false"
+    (create)="onPositionCreated($event)">
+  </app-position-modal>
+
+  <app-parent-selection-modal 
+    [isOpen]="showParentModal"
+    [newPositionName]="pendingDropName"
+    [candidateParents]="candidateParents"
+    [targetLevel]="pendingDropLevel"
+    (close)="showParentModal = false"
+    (confirm)="onParentSelected($event)">
+  </app-parent-selection-modal>
+
+  <app-error-modal
+    [isOpen]="showErrorModal"
+    [message]="errorMessage"
+    (close)="showErrorModal = false">
+  </app-error-modal>
+
+  <app-delete-modal
+    [isOpen]="showDeleteModal"
+    [nodeName]="nodeToDelete?.name || ''"
+    [subItemCount]="deleteSubItemCount"
+    (close)="showDeleteModal = false"
+    (confirm)="onConfirmDelete()">
+  </app-delete-modal>
+
+</div>

@@ -1,0 +1,28 @@
+<div class="modal-overlay" *ngIf="isOpen">
+  <div class="modal-container">
+    
+    <div class="modal-header">
+      <button class="close-x-btn" (click)="onClose()">×</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="warning-icon-wrapper">
+        <div class="warning-icon">!</div>
+      </div>
+
+      <h2>Delete {{ nodeName }}</h2>
+      
+      <p>
+        Are you sure you want to delete <strong>{{ nodeName }}</strong>
+        <span *ngIf="subItemCount > 0"> (and {{ subItemCount }} sub-items)</span>?
+        All related items will be moved back to Hire Positions.
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-no" (click)="onClose()">No</button>
+      <button class="btn-yes" (click)="onConfirm()">Yes</button>
+    </div>
+
+  </div>
+</div>

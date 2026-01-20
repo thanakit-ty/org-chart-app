@@ -1,0 +1,33 @@
+<div class="node-wrapper">
+  
+  <div class="node-card" [ngClass]="{'is-root': node.level === 1}">
+    
+    <div class="delete-icon" (click)="onDelete()">×</div>
+    
+    <div class="parent-info-tooltip" *ngIf="parentNode">
+       <span class="label">Parent:</span> {{ parentNode.name }}
+    </div>
+
+    <div class="card-content">
+      <span class="node-name">{{ node.name }}</span>
+    </div>
+  </div>
+
+  <div class="line-down" *ngIf="node.children.length > 0"></div>
+
+  <div class="children-container"
+       cdkDropList
+       [cdkDropListData]="node.children"
+       (cdkDropListDropped)="drop($event)"
+       cdkDropListOrientation="horizontal">
+       
+    <div class="child-wrapper" *ngFor="let child of node.children">
+       <app-org-node 
+          [node]="child" 
+          [parentNode]="node" 
+          (requestDelete)="onChildRequestDelete($event)">
+       </app-org-node>
+    </div>
+  </div>
+
+</div>
