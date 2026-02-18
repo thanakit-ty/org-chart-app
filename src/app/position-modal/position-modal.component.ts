@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms'; // จำเป็นสำหรับรับค่า input
+import { FormsModule } from '@angular/forms'; 
 
 @Component({
   selector: 'app-position-modal',
@@ -10,21 +10,20 @@ import { FormsModule } from '@angular/forms'; // จำเป็นสำหร�
   styleUrls: ['./position-modal.component.scss']
 })
 export class PositionModalComponent {
-  @Input() isOpen = false; // รับค่าเปิด/ปิด
-  @Output() close = new EventEmitter<void>(); // ส่ง event ปิด
-  @Output() create = new EventEmitter<any>(); // ส่ง event ข้อมูลกลับไปบันทึก
+  @Input() isOpen = false; 
+  @Output() close = new EventEmitter<void>(); 
+  @Output() create = new EventEmitter<any>(); 
 
-  // ตัวแปรสำหรับรับค่าจากฟอร์ม
   formData = {
     name: '',
     nameThai: '',
     nameChinese: '',
     nameVietnamese: '',
     section: '',
-    salaryType: 'Normal' // ค่าเริ่มต้น
+    salaryType: 'Normal' 
   };
 
-  sections = ['Management', 'IT Support', 'Human Resource', 'Finance', 'Marketing']; // Mock ข้อมูลแผนก
+  sections = ['Management', 'IT Support', 'Human Resource', 'Finance', 'Marketing']; 
 
   onClose() {
     this.close.emit();
@@ -32,7 +31,7 @@ export class PositionModalComponent {
   }
 
   onSubmit() {
-    // ส่งข้อมูลกลับไปที่ App Component
+
     if (this.formData.name) {
       this.create.emit({ ...this.formData });
       this.onClose();

@@ -1,59 +1,70 @@
-# OrgChartApp
+# 🧩 Org Chart App (Angular) — Learning Project
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.5.
+This repository is a study project to practice Angular by building a simple organizational chart (org chart) manager.
+The goal is to learn common Angular concepts (components, inputs/outputs, state, and UI interactions) through a small, focused app.
 
-## Development server
+## 🚀 Features
 
-To start a local development server, run:
+- Add positions (via a modal)
+- Drag & drop positions into the org chart
+- Validate placement by “level” (root = level 1)
+- Choose a parent when dropping into level > 1
+- Delete a node (with confirmation) and return it to the Positions list
+- Manage levels (add/remove level columns)
 
-```bash
-ng serve
-```
+## 🏗️ Tech Stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular (standalone components)
+- Angular CDK Drag & Drop
+- TypeScript
 
-## Code scaffolding
+## Getting Started
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Prerequisites
 
-```bash
-ng generate component component-name
-```
+- Node.js + npm
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### ⚙️ Install
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Run (Dev Server)
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+Then open:
 
-For end-to-end (e2e) testing, run:
+- http://localhost:4200/
 
-```bash
-ng e2e
-```
+## 🖼️ Screenshots
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Org Chart App
 
-## Additional Resources
+![Org Chart App Screenshot](docs/screenshots/org-chart.png)
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Add Position
+
+![Add Position](docs/screenshots/add-position.png)
+
+### Select Parent
+
+![Select Parent](docs/screenshots/select-parent.png)
+
+### Delete Position
+
+![Delete Position](docs/screenshots/delete-position.png)
+
+## 📜 License
+
+This project is for educational and portfolio purposes.
+
+---
+
+## 👨‍💻 Author
+
+AmPerth
+GitHub: https://github.com/thanakit-ty

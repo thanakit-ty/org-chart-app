@@ -11,7 +11,7 @@ import { CommonModule } from '@angular/common';
 export class DeleteModalComponent {
   @Input() isOpen = false;
   @Input() nodeName = '';
-  @Input() subItemCount = 0; // จำนวนลูกน้องที่จะโดนลบไปด้วย
+  @Input() subItemCount = 0; 
   
   @Output() close = new EventEmitter<void>();
   @Output() confirm = new EventEmitter<void>();

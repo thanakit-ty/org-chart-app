@@ -4,7 +4,6 @@ import { DragDropModule, CdkDragDrop } from '@angular/cdk/drag-drop';
 import { OrgNodeComponent, DeleteEvent } from './org-node/org-node.component';
 import { OrgNode } from './org-node.model';
 
-// Import Modals
 import { PositionModalComponent } from './position-modal/position-modal.component';
 import { ParentSelectionModalComponent } from './parent-selection-modal/parent-selection-modal.component';
 import { ErrorModalComponent } from './error-modal/error-modal.component';
@@ -26,28 +25,26 @@ import { DeleteModalComponent } from './delete-modal/delete-modal.component';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  // --- Data ---
-  positions = ['A01', 'A2', 'BA', 'Test', 'Programmer', 'IT Support', 'Manager'];
+  positions = ['CEO', 'Product Manager', 'Software Engineer', 'HR Manager', 'Sales Manager', 'Marketing Manager'];
   levels: number[] = [1, 2, 3, 4, 5]; 
 
   rootNodes: OrgNode[] = [
     {
-      name: 'Programmer',
+      name: 'CEO',
       level: 1,
       children: [
         {
-          name: 'IT Support',
+          name: 'Product Manager',
           level: 2,
           children: [
-             { name: 'IT 02', level: 3, children: [] },
-             { name: 'Finance', level: 3, children: [] }
+             { name: 'Software Engineer', level: 3, children: [] },
+             { name: 'HR Manager', level: 3, children: [] }
           ]
         }
       ]
     }
   ];
 
-  // --- Modal States ---
   showPositionModal = false;
   showParentModal = false;
   showErrorModal = false;
@@ -55,58 +52,45 @@ export class AppComponent {
   
   errorMessage = '';
 
-  // --- Temp Data สำหรับ Logic ---
   pendingDropName: string = '';
   pendingDropLevel: number = 0;
   candidateParents: OrgNode[] = [];
 
-  // Data สำหรับการลบ
   nodeToDelete: OrgNode | null = null;
   parentOfNodeToDelete: OrgNode | null = null;
   deleteSubItemCount = 0;
 
-  // ==========================================================
-  // Logic: Drag & Drop Validation
-  // ==========================================================
-  
   onDropToLevel(event: CdkDragDrop<any[]>, targetLevel: number) {
-    const draggedName = event.item.data.name; 
-    
-    // CASE 1: วางที่ Level 1 (สร้าง Root ใหม่)
+    const draggedName = event.item.data.name;
+
     if (targetLevel === 1) {
       this.addNewNode(draggedName, 1, null, null);
       return;
     }
 
-    // CASE 2: วางที่ Level > 1 (ต้องหา Parent ใน Level ก่อนหน้า)
     const previousLevel = targetLevel - 1;
     const potentialParents = this.getNodesAtLevel(previousLevel);
 
     if (potentialParents.length === 0) {
-      // Error: ไม่มี Parent ให้เกาะ
       this.triggerError(`Cannot place at Level ${targetLevel} because there is no parent in Level ${previousLevel}.`);
       return;
     }
 
-    // Success: มี Parent -> เปิด Modal ให้เลือก
     this.pendingDropName = draggedName;
     this.pendingDropLevel = targetLevel;
     this.candidateParents = potentialParents;
     this.showParentModal = true;
   }
 
-  // ==========================================================
-  // Logic: Modals Actions
-  // ==========================================================
 
-  // 1. Position Modal
+
+
   openPositionModal() { this.showPositionModal = true; }
   onPositionCreated(data: any) {
     this.positions.push(data.name);
     this.showPositionModal = false;
   }
 
-  // 2. Parent Selection Modal
   onParentSelected(result: { parentId: OrgNode | null, permissions: any }) {
     if (result.parentId) {
       this.addNewNode(this.pendingDropName, this.pendingDropLevel, result.parentId, result.permissions);
@@ -114,17 +98,14 @@ export class AppComponent {
     this.showParentModal = false;
   }
 
-  // 3. Error Modal
   triggerError(msg: string) {
     this.errorMessage = msg;
     this.showErrorModal = true;
   }
 
-  // ==========================================================
-  // Logic: Delete & Restore Actions
-  // ==========================================================
 
-  // รับ Event ขอลบจาก OrgNode
+
+
   onRequestDelete(event: DeleteEvent) {
     this.nodeToDelete = event.node;
     this.parentOfNodeToDelete = event.parent;
@@ -132,14 +113,11 @@ export class AppComponent {
     this.showDeleteModal = true;
   }
 
-  // ยืนยันการลบ
   onConfirmDelete() {
     if (!this.nodeToDelete) return;
 
-    // A. เอา items ทั้งหมด (ตัวเอง+ลูก) กลับไปใส่ List
     this.moveNodeAndChildrenToPositions(this.nodeToDelete);
 
-    // B. ลบออกจาก Tree
     if (this.parentOfNodeToDelete) {
       const index = this.parentOfNodeToDelete.children.indexOf(this.nodeToDelete);
       if (index > -1) this.parentOfNodeToDelete.children.splice(index, 1);
@@ -148,15 +126,13 @@ export class AppComponent {
       if (index > -1) this.rootNodes.splice(index, 1);
     }
 
-    // Reset
     this.showDeleteModal = false;
     this.nodeToDelete = null;
     this.parentOfNodeToDelete = null;
   }
 
-  // ==========================================================
-  // Helper Functions
-  // ==========================================================
+
+
 
   addNewNode(name: string, level: number, parent: OrgNode | null, permissions: any) {
     const newNode: OrgNode = {

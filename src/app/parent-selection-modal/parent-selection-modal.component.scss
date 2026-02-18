@@ -23,13 +23,13 @@
 
 .guide-text { margin-top: 0; color: #666; font-size: 14px; margin-bottom: 15px; }
 
-/* Parent List Style */
+
 .parent-list {
   display: flex; flex-direction: column; gap: 10px; max-height: 200px; overflow-y: auto;
 }
 
 .parent-item {
-  padding: 12px 15px; border: 1px solid #ddd; border-radius: 25px; /* ทรงแคปซูลตามรูป */
+  padding: 12px 15px; border: 1px solid #ddd; border-radius: 25px; 
   cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.2s;
   
   .icon-tree { font-size: 14px; color: #5a2a4a; }
@@ -37,7 +37,7 @@
 
   &:hover { background: #f9f9f9; border-color: #bbb; }
   
-  /* Selected State (สีม่วงเข้ม) */
+  
   &.selected {
     background: #5a2a4a; border-color: #5a2a4a;
     .icon-tree, .parent-name { color: white; }
@@ -46,7 +46,7 @@
 
 .separator { border: 0; border-top: 1px solid #eee; margin: 25px 0; }
 
-/* Permissions */
+
 .permission-section {
   h3 { margin: 0 0 15px 0; font-size: 16px; color: #333; }
   .checkbox-grid {

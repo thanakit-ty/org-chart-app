@@ -13,7 +13,7 @@ import { OrgNode } from '../org-node.model';
 export class ParentSelectionModalComponent {
   @Input() isOpen = false;
   @Input() newPositionName = '';
-  @Input() candidateParents: OrgNode[] = []; // รายชื่อแม่ที่เลือกได้ (Level - 1)
+  @Input() candidateParents: OrgNode[] = []; 
   @Input() targetLevel = 0;
 
   @Output() close = new EventEmitter<void>();
@@ -21,10 +21,9 @@ export class ParentSelectionModalComponent {
 
   selectedParent: OrgNode | null = null;
 
-  // Permissions state
   permissions = {
     approveLeave: false,
-    viewLeave: true, // Default true ตามรูป
+    viewLeave: true, 
     approveExpense: false,
     viewExpense: true
   };
@@ -46,7 +45,7 @@ export class ParentSelectionModalComponent {
   }
 
   onClose() {
-    this.selectedParent = null; // Reset selection
+    this.selectedParent = null; 
     this.close.emit();
   }
 }
